@@ -285,16 +285,17 @@ export default function App() {
                     onChange={(e) => setAuthData({...authData, username: e.target.value})}
                     required
                   />
-                  <Select value={authData.faculty} onValueChange={(value) => setAuthData({...authData, faculty: value})}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select Faculty" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {faculties.map(faculty => (
-                        <SelectItem key={faculty} value={faculty}>{faculty}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <select
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    value={authData.faculty}
+                    onChange={(e) => setAuthData({...authData, faculty: e.target.value})}
+                    required
+                  >
+                    <option value="">Select Faculty</option>
+                    {faculties.map(faculty => (
+                      <option key={faculty} value={faculty}>{faculty}</option>
+                    ))}
+                  </select>
                 </>
               )}
               <Input
